@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import api from '../services/api'
-import styles from '../css/Prodemandes.module.css'
+import styles from '../css/ProDemandes.module.css'
 
 const STATUTS = ['Toutes', 'En attente', 'En cours', 'Terminée', 'Refusée']
 
