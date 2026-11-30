@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { HashRouter, Routes, Route } from 'react-router-dom'
 import Home              from './pages/Home'
 import Search            from './pages/Search'
 import ProProfil         from './pages/ProProfil'
@@ -15,7 +15,7 @@ import EntrepriseProfil from './pages/EntrepriseProfil'
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
 
         {/* ── Pages publiques ── */}
@@ -39,7 +39,7 @@ function App() {
         <Route path="*" element={<NotFound />} />
 
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   )
 }
 
