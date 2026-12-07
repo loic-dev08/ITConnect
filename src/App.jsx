@@ -12,6 +12,8 @@ import NotFound          from './pages/NotFound'
 import MesDemandes from './pages/MesDemandes'
 import Entreprises from './pages/Entreprises'
 import EntrepriseProfil from './pages/EntrepriseProfil'
+import MentionsLegales   from './pages/MentionsLegales'
+import Confidentialite   from './pages/Confidentialite'
 
 function App() {
   return (
@@ -26,6 +28,8 @@ function App() {
         <Route path="/connexion"   element={<Login />} />
         <Route path="/entreprises" element={<Entreprises />} />
         <Route path="/entreprise/:id" element={<EntrepriseProfil />} />
+        <Route path="/mentions-legales" element={<MentionsLegales />} />
+        <Route path="/politique-de-confidentialite" element={<Confidentialite />} />
 
         {/* ── Pages privées (nécessitent d'être connecté) ── */}
         <Route element={<ProtectedRoute />}>

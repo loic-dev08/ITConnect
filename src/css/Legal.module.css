@@ -1,0 +1,6 @@
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+.main { flex: 1; width: 100%; max-width: 800px; margin: 0 auto; padding: 40px 20px; line-height: 1.6; }
+.main h1 { margin-bottom: 8px; }
+.main h2 { margin-top: 28px; font-size: 1.15rem; color: #7A45E0; }
+.update { font-size: 13px; opacity: 0.7; margin-bottom: 24px; }
+.main ul { padding-left: 20px; }
