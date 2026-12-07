@@ -6,7 +6,7 @@ import Footer from '../components/Footer'
 import styles from '../css/Auth.module.css'
 
 // ── Règles de validation ──────────────────────────────────────
-function valider({ prenom, nom, email, motDePasse, confirmation }) {
+function valider({ prenom, nom, email, motDePasse, confirmation, consentement }) {
   const erreurs = {}
 
   if (!prenom.trim()) {
@@ -39,6 +39,10 @@ function valider({ prenom, nom, email, motDePasse, confirmation }) {
     erreurs.confirmation = 'Les mots de passe ne correspondent pas.'
   }
 
+  if (!consentement) {
+    erreurs.consentement = 'Vous devez accepter la politique de confidentialité pour créer un compte.'
+  }
+
   return erreurs
 }
 
@@ -59,6 +63,7 @@ export default function Inscription() {
     email: '',
     motDePasse: '',
     confirmation: '',
+    consentement: false,
     role: ROLES.find(r => r.value === roleInitial) ? roleInitial : 'particulier',
   })
   const [erreurs, setErreurs]           = useState({})
@@ -70,8 +75,8 @@ export default function Inscription() {
   const navigate = useNavigate()
 
   function handleChange(e) {
-    const { name, value } = e.target
-    setForm(prev => ({ ...prev, [name]: value }))
+    const { name, type, checked, value } = e.target
+    setForm(prev => ({ ...prev, [name]: type === 'checkbox' ? checked : value }))
     if (erreurs[name]) setErreurs(prev => ({ ...prev, [name]: '' }))
     if (erreurGlobal)  setErreurGlobal('')
   }
@@ -90,27 +95,28 @@ export default function Inscription() {
     setErreurGlobal('')
 
     try {
-  const res = await api.post('/auth/inscription', {
-    prenom: form.prenom,
-    nom: form.nom,
-    email: form.email,
-    motDePasse: form.motDePasse,
-    role: form.role,
-  })
-  const { token, user } = res.data
+      const res = await api.post('/auth/inscription', {
+        prenom: form.prenom,
+        nom: form.nom,
+        email: form.email,
+        motDePasse: form.motDePasse,
+        role: form.role,
+        consentement: form.consentement,
+      })
+      const { token, user } = res.data
 
-  localStorage.setItem('token', token)
-  localStorage.setItem('user', JSON.stringify(user))
+      localStorage.setItem('token', token)
+      localStorage.setItem('user', JSON.stringify(user))
 
-  setSucces(true)
-  setTimeout(() => navigate('/dashboard'), 2000)
+      setSucces(true)
+      setTimeout(() => navigate('/dashboard'), 2000)
 
-} catch (err) {
-  const message = err.response?.data?.message || 'Une erreur est survenue.'
-  setErreurGlobal(message)
-} finally {
-  setLoading(false)
-}
+    } catch (err) {
+      const message = err.response?.data?.message || 'Une erreur est survenue.'
+      setErreurGlobal(message)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -318,6 +324,37 @@ export default function Inscription() {
               {erreurs.confirmation && (
                 <p id="confirm-error" className={styles.errorMsg} role="alert">
                   ⚠ {erreurs.confirmation}
+                </p>
+              )}
+            </div>
+
+            {/* Consentement */}
+            <div className={styles.fieldGroup}>
+              <div className={styles.checkboxRow}>
+                <input
+                  id="consentement"
+                  name="consentement"
+                  type="checkbox"
+                  checked={form.consentement}
+                  onChange={handleChange}
+                  aria-describedby={erreurs.consentement ? 'consentement-error' : undefined}
+                  aria-invalid={!!erreurs.consentement}
+                />
+                <label htmlFor="consentement" className={styles.checkboxLabel}>
+                  J'ai lu et j'accepte la{' '}
+                  <Link
+                    to="/politique-de-confidentialite"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.switchLink}
+                  >
+                    politique de confidentialité
+                  </Link>.
+                </label>
+              </div>
+              {erreurs.consentement && (
+                <p id="consentement-error" className={styles.errorMsg} role="alert">
+                  ⚠ {erreurs.consentement}
                 </p>
               )}
             </div>
