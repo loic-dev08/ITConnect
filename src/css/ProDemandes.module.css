@@ -105,7 +105,7 @@
 }
 
 .tabActive {
-  background: linear-gradient(135deg, #6B44E9, #2F7FD8);
+  background: linear-gradient(135deg, #6B44E9, var(--bleu-lien));
   color: #FFFFFF;
   border-color: transparent;
   font-weight: 600;
@@ -170,7 +170,7 @@
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #2F7FD8, #7A45E0);
+  background: linear-gradient(135deg, var(--bleu-lien), #7A45E0);
   color: #fff;
   display: flex;
   align-items: center;
@@ -232,7 +232,7 @@
 
 .tagVille {
   background: rgba(70,140,255,0.08);
-  color: #2F7FD8;
+  color: var(--bleu-lien);
   border-color: rgba(70,140,255,0.2);
 }
 
@@ -260,7 +260,7 @@
 
 .badgeEnCours {
   background: rgba(70,140,255,0.12);
-  color: #2F7FD8;
+  color: var(--bleu-lien);
 }
 
 .badgeTerminee {
@@ -317,7 +317,7 @@
 
 .btnTerminer {
   padding: 8px 16px;
-  background: linear-gradient(135deg, #2F7FD8, #6B44E9);
+  background: linear-gradient(135deg, var(--bleu-lien), #6B44E9);
   color: #fff;
   border: none;
   border-radius: 8px;
@@ -385,7 +385,7 @@
 }
 
 .toastTermine {
-  background: linear-gradient(135deg, #2F7FD8, #6B44E9);
+  background: linear-gradient(135deg, var(--bleu-lien), #6B44E9);
 }
 
 @keyframes slideIn {

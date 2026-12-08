@@ -6,6 +6,8 @@
   --text-h: #08060d;
   --bg: #fff;
   --border: #e5e4e7;
+  --bleu-marque:#2F7FD8;      /*fonds, bordures, grands textes (>18 px gras */
+  --bleu-lien: #1F6AC4;      /*liens et petits textes bleus : > 4,5:1  */
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
