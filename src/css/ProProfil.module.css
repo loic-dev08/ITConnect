@@ -60,7 +60,7 @@
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #2F7FD8, #7A45E0);
+  background: linear-gradient(135deg, var(--bleu-lien), #7A45E0);
   color: #fff;
   display: flex;
   align-items: center;
@@ -151,7 +151,7 @@
 
 /* ── CARTE CONTACT RAPIDE ── */
 .contactCard {
-  background: linear-gradient(135deg, #6B44E9, #2F7FD8);
+  background: linear-gradient(135deg, #6B44E9, var(--bleu-lien));
   border-radius: 16px;
   padding: 20px;
   color: #fff;
@@ -413,7 +413,7 @@
 
 .submitBtn {
   padding: 12px;
-  background: linear-gradient(135deg, #6B44E9, #2F7FD8);
+  background: linear-gradient(135deg, #6B44E9, var(--bleu-lien));
   color: #fff;
   border: none;
   border-radius: 10px;
@@ -452,7 +452,7 @@
 .notFoundText  { font-size: 14px; color: #6A5F8A; margin: 0 0 24px; }
 .notFoundBtn {
   padding: 10px 24px;
-  background: linear-gradient(135deg, #6B44E9, #2F7FD8);
+  background: linear-gradient(135deg, #6B44E9, var(--bleu-lien));
   color: #fff;
   border: none;
   border-radius: 10px;

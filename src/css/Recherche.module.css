@@ -147,7 +147,7 @@
 }
 
 .viewBtnActive {
-  background: linear-gradient(135deg, #6B44E9, #2F7FD8);
+  background: linear-gradient(135deg, #6B44E9, var(--bleu-lien));
   color: #FFFFFF;
 }
 
@@ -189,7 +189,7 @@
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #2F7FD8, #7A45E0);
+  background: linear-gradient(135deg, var(--bleu-lien), #7A45E0);
   color: #fff;
   display: flex;
   align-items: center;
@@ -232,7 +232,7 @@
 
 .proVille {
   font-size: 12px;
-  color: #2F7FD8;
+  color: var(--bleu-lien);
   margin: 0;
 }
 
@@ -260,7 +260,7 @@
 .contactBtn {
   width: 100%;
   padding: 9px;
-  background: linear-gradient(135deg, #6B44E9, #2F7FD8);
+  background: linear-gradient(135deg, #6B44E9, var(--bleu-lien));
   color: #fff;
   border: none;
   border-radius: 8px;
@@ -350,7 +350,7 @@
 
 .contactBtnSm {
   padding: 8px 18px;
-  background: linear-gradient(135deg, #6B44E9, #2F7FD8);
+  background: linear-gradient(135deg, #6B44E9, var(--bleu-lien));
   color: #fff;
   border: none;
   border-radius: 8px;
@@ -392,7 +392,7 @@
 
 .emptyBtn {
   padding: 10px 24px;
-  background: linear-gradient(135deg, #6B44E9, #2F7FD8);
+  background: linear-gradient(135deg, #6B44E9, var(--bleu-lien));
   color: #fff;
   border: none;
   border-radius: 10px;

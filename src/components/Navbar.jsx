@@ -27,11 +27,11 @@ export default function Navbar() {
         {/* ── Logo ── */}
         <NavLink to="/" className={styles.logo} aria-label="ITConnect — Accueil">
           <svg width="28" height="28" viewBox="0 0 60 60" aria-hidden="true">
-            <rect width="60" height="60" rx="12" fill="#2F7FD8"/>
+            <rect width="60" height="60" rx="12" fill="var(--bleu-lien)"/>
             <rect x="4" y="4" width="52" height="52" rx="9" fill="#FFFFFF"/>
             <line x1="18" y1="30" x2="42" y2="30" stroke="#7A45E0" strokeWidth="2.5" strokeLinecap="round"/>
             <circle cx="30" cy="30" r="3" fill="#7A45E0" opacity="0.6"/>
-            <circle cx="15" cy="30" r="7" fill="#2F7FD8"/>
+            <circle cx="15" cy="30" r="7" fill="var(--bleu-lien)"/>
             <circle cx="15" cy="27" r="2.5" fill="#ECE4FF"/>
             <path d="M9 37 Q15 33 21 37" fill="#ECE4FF"/>
             <rect x="37" y="22" width="14" height="16" rx="3" fill="#7A45E0"/>

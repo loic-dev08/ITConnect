@@ -76,7 +76,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #2F7FD8, #7A45E0);
+  background: linear-gradient(135deg, var(--bleu-lien), #7A45E0);
   color: #fff;
   display: flex;
   align-items: center;
@@ -211,7 +211,7 @@ a.navItem {
 
 .cardLink {
   font-size: 13px;
-  color: #2F7FD8;
+  color: var(--bleu-lien);
   text-decoration: none;
   font-weight: 600;
 }
@@ -293,7 +293,7 @@ a.navItem {
 
 .statusEnCours {
   background: rgba(70,140,255,0.12);
-  color: #2F7FD8;
+  color: var(--bleu-lien);
 }
 
 .statusTermine {

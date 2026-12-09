@@ -99,7 +99,7 @@
 
 .submitBtn {
   padding: 10px 22px;
-  background: linear-gradient(135deg, #6B44E9, #2F7FD8);
+  background: linear-gradient(135deg, #6B44E9, var(--bleu-lien));
   color: #fff;
   border: none;
   border-radius: 10px;
@@ -112,7 +112,7 @@
 
 .submitBtnCompact {
   padding: 8px 12px;
-  background: linear-gradient(135deg, #6B44E9, #2F7FD8);
+  background: linear-gradient(135deg, #6B44E9, var(--bleu-lien));
   color: #fff;
   border: none;
   border-radius: 8px;

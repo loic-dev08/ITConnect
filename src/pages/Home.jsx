@@ -159,10 +159,10 @@ export default function Home() {
               <rect x="60" y="20" width="200" height="155" rx="16" fill="#ECE4FF" stroke="rgba(140,90,230,0.4)" strokeWidth="1.5"/>
               <rect x="72" y="32" width="176" height="131" rx="10" fill="#FFFFFF"/>
               {/* Ligne connexion */}
-              <line x1="118" y1="98" x2="202" y2="98" stroke="#2F7FD8" strokeWidth="3" strokeLinecap="round"/>
-              <circle cx="160" cy="98" r="5" fill="#2F7FD8" opacity="0.5"/>
-              <circle cx="137" cy="98" r="3" fill="#2F7FD8" opacity="0.3"/>
-              <circle cx="183" cy="98" r="3" fill="#2F7FD8" opacity="0.3"/>
+              <line x1="118" y1="98" x2="202" y2="98" stroke="var(--bleu-lien)" strokeWidth="3" strokeLinecap="round"/>
+              <circle cx="160" cy="98" r="5" fill="var(--bleu-lien)" opacity="0.5"/>
+              <circle cx="137" cy="98" r="3" fill="var(--bleu-lien)" opacity="0.3"/>
+              <circle cx="183" cy="98" r="3" fill="var(--bleu-lien)" opacity="0.3"/>
               {/* Nœud user */}
               <circle cx="112" cy="98" r="20" fill="#ECE4FF"/>
               <circle cx="112" cy="90" r="7" fill="#7A45E0"/>
@@ -184,8 +184,8 @@ export default function Home() {
               <text x="229" y="177" fontSize="10" fill="#7A45E0" fontFamily="system-ui">★ 4.8 / 5</text>
               <text x="229" y="191" fontSize="9" fill="#8478A0" fontFamily="system-ui">Note moyenne</text>
               {/* Bulle notification */}
-              <rect x="185" y="20" width="110" height="32" rx="10" fill="#EAF2FF" stroke="#2F7FD8" strokeWidth="1"/>
-              <text x="195" y="33" fontSize="9" fill="#2F7FD8" fontFamily="system-ui">💬 Nouvelle demande</text>
+              <rect x="185" y="20" width="110" height="32" rx="10" fill="#EAF2FF" stroke="var(--bleu-lien)" strokeWidth="1"/>
+              <text x="195" y="33" fontSize="9" fill="var(--bleu-lien)" fontFamily="system-ui">💬 Nouvelle demande</text>
               <text x="195" y="45" fontSize="8" fill="#7A8AAB" fontFamily="system-ui">il y a 2 minutes</text>
             </svg>
           </div>

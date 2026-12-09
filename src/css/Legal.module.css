@@ -4,3 +4,6 @@
 .main h2 { margin-top: 28px; font-size: 1.15rem; color: #7A45E0; }
 .update { font-size: 13px; opacity: 0.7; margin-bottom: 24px; }
 .main ul { padding-left: 20px; }
+
+.main a { color: var(--bleu-lien) }
+
