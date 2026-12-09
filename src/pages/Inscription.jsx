@@ -151,9 +151,9 @@ export default function Inscription() {
 
           <form onSubmit={handleSubmit} className={styles.form} noValidate>
 
-            {/* Choix du rôle */}
-            <div className={styles.fieldGroup}>
-              <label className={styles.label}>Je suis…</label>
+                       {/* Choix du rôle */}
+            <div className={styles.fieldGroup} role="group" aria-labelledby="role-label">
+              <span id="role-label" className={styles.label}>Je suis…</span>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 {ROLES.map(r => (
                   <button

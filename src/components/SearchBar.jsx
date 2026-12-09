@@ -1,6 +1,6 @@
-import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import styles from '../css/SearchBar.module.css'
+import { useState, useId } from 'react'
 
 // ── SearchBar ────────────────────────────────────────────────
 // Props :
@@ -21,6 +21,7 @@ export default function SearchBar({
   const [ville, setVille]           = useState(initialVille)
   const [focused, setFocused]       = useState(null)
   const navigate = useNavigate()
+  const uid = useId()
 
   function handleSubmit(e) {
     e.preventDefault()
@@ -61,6 +62,8 @@ export default function SearchBar({
       >
         <span className={styles.icon} aria-hidden="true">💻</span>
         <input
+          id={`${uid}-specialite`}
+          name="specialite"
           type="text"
           placeholder={compact ? 'Spécialité…' : 'Spécialité (ex : réseau, développeur, sécurité…)'}
           value={specialite}
@@ -95,6 +98,8 @@ export default function SearchBar({
       >
         <span className={styles.icon} aria-hidden="true">📍</span>
         <input
+          id={`${uid}-ville`}
+          name="ville"
           type="text"
           placeholder={compact ? 'Ville…' : 'Ville (ex : Melun, Sens, Auxerre…)'}
           value={ville}
