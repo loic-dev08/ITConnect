@@ -14,10 +14,13 @@ import Entreprises from './pages/Entreprises'
 import EntrepriseProfil from './pages/EntrepriseProfil'
 import MentionsLegales   from './pages/MentionsLegales'
 import Confidentialite   from './pages/Confidentialite'
+import DemoBanner from './components/DemoBanner'
 
 function App() {
   return (
     <HashRouter>
+      <DemoBanner />
+      
       <Routes>
 
         {/* ── Pages publiques ── */}
