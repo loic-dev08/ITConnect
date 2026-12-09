@@ -103,13 +103,16 @@ export default function MesDemandes() {
 
           <div className={styles.searchWrapper}>
             <span className={styles.searchIcon} aria-hidden="true">🔍</span>
-            <input
-              type="text"
-              placeholder="Rechercher un professionnel, un objet…"
+           <input
+               id="recherche-demandes"
+               name="recherche"
+               type="search"
+               placeholder="Rechercher un professionnel, un objet…"
               value={recherche}
               onChange={e => setRecherche(e.target.value)}
               className={styles.searchInput}
               aria-label="Rechercher dans mes demandes"
+              autoComplete="off"
             />
           </div>
 
