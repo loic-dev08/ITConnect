@@ -19,8 +19,7 @@ import DemoBanner from './components/DemoBanner'
 function App() {
   return (
     <HashRouter>
-      <DemoBanner />
-      
+      <DemoBanner />            /* AJOUT*/
       <Routes>
 
         {/* ── Pages publiques ── */}

@@ -3,6 +3,7 @@ export default function DemoBanner() {
   if (!import.meta.env.PROD || apiConfiguree) return null
 
   return (
+    
     <div
       role="status"
       style={{
