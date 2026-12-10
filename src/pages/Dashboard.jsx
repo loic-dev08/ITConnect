@@ -5,12 +5,6 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import styles from '../css/Dashboard.module.css'
 
-const FAKE_USER = {
-  prenom: 'Camille',
-  nom: 'Dubois',
-  role: 'professionnel',
-}
-
 const ROLE_LABELS = {
   particulier: 'Particulier',
   entreprise: 'Entreprise',
@@ -18,55 +12,52 @@ const ROLE_LABELS = {
   admin: 'Administrateur',
 }
 
-const STATS_BY_ROLE = {
-  particulier: [
-    { label: 'Demandes envoyées', value: 5, trend: '+2 ce mois', up: true },
-    { label: 'Demandes en cours', value: 1, trend: null, up: null },
-    { label: 'Pros contactés', value: 3, trend: null, up: null },
-    { label: 'Avis laissés', value: 2, trend: null, up: null },
-  ],
-  entreprise: [
-    { label: 'Prestataires actifs', value: 4, trend: '+1 ce mois', up: true },
-    { label: 'Demandes en cours', value: 2, trend: null, up: null },
-    { label: 'Budget engagé', value: '3 200 €', trend: null, up: null },
-    { label: 'Avis laissés', value: 6, trend: null, up: null },
-  ],
-  professionnel: [
-    { label: 'Demandes reçues', value: 12, trend: '+4 cette semaine', up: true },
-    { label: 'Missions en cours', value: 3, trend: null, up: null },
-    { label: 'Note moyenne', value: '4.8/5', trend: null, up: null },
-    { label: 'Avis reçus', value: 24, trend: '+2 ce mois', up: true },
-  ],
-  admin: [
-    { label: 'Utilisateurs', value: 248, trend: '+18 ce mois', up: true },
-    { label: 'Professionnels', value: 64, trend: null, up: null },
-    { label: 'Demandes actives', value: 37, trend: null, up: null },
-    { label: 'Signalements', value: 2, trend: '-1', up: false },
-  ],
+// ── Statistiques calculées à partir des demandes réelles (API) ──
+function calculerStats(role, demandes) {
+  const enAttente = demandes.filter(d => d.statut === 'En attente').length
+  const enCours   = demandes.filter(d => d.statut === 'En cours').length
+  const terminees = demandes.filter(d => d.statut === 'Terminée').length
+
+  if (role === 'professionnel') {
+    return [
+      { label: 'Demandes reçues',    value: demandes.length },
+      { label: 'En attente',         value: enAttente },
+      { label: 'Missions en cours',  value: enCours },
+      { label: 'Missions terminées', value: terminees },
+    ]
+  }
+
+  const pros = new Set(
+    demandes.map(d => d.professionnel?.id).filter(Boolean)
+  ).size
+
+  return [
+    { label: 'Demandes envoyées',  value: demandes.length },
+    { label: 'Demandes en cours',  value: enCours },
+    { label: 'Pros contactés',     value: pros },
+    { label: 'Demandes terminées', value: terminees },
+  ]
 }
 
-const ACTIVITY_BY_ROLE = {
-  particulier: [
-    { id: 1, icon: '💻', color: 'blue',   titre: 'Demande envoyée à Larry Max', meta: 'Expert réseau & cybersécurité · il y a 2h',   statut: 'En attente' },
-    { id: 2, icon: '✅', color: 'teal',   titre: 'Mission terminée avec Lucie Perrin', meta: 'Administratrice systèmes · il y a 3 jours', statut: 'Terminé' },
-    { id: 3, icon: '💬', color: 'purple', titre: 'Nouveau message de Amélie Chevalier', meta: 'Développeuse React/Node.js · il y a 5 jours', statut: 'En cours' },
-  ],
-  entreprise: [
-    { id: 1, icon: '📋', color: 'blue',   titre: 'Nouvelle demande de maintenance', meta: 'Parc informatique · il y a 1h',          statut: 'En attente' },
-    { id: 2, icon: '✅', color: 'teal',   titre: 'Intervention terminée — Lucie Perrin', meta: 'Administration systèmes · hier',     statut: 'Terminé' },
-    { id: 3, icon: '📄', color: 'purple', titre: 'Devis reçu pour refonte du site', meta: 'Amélie Chevalier · il y a 4 jours',       statut: 'En cours' },
-  ],
-  professionnel: [
-    { id: 1, icon: '📩', color: 'blue',   titre: 'Nouvelle demande — Sécurisation réseau', meta: 'Particulier · Melun · il y a 1h',   statut: 'En attente' },
-    { id: 2, icon: '✅', color: 'teal',   titre: 'Mission terminée — Configuration serveur', meta: 'DataSolutions SAS · hier',        statut: 'Terminé' },
-    { id: 3, icon: '⭐', color: 'purple', titre: 'Nouvel avis reçu — 5/5', meta: 'Claire Girard · il y a 2 jours',                    statut: 'Terminé' },
-    { id: 4, icon: '📩', color: 'blue',   titre: 'Nouvelle demande — Audit cybersécurité', meta: 'Entreprise · Sens · il y a 3 jours', statut: 'En attente' },
-  ],
-  admin: [
-    { id: 1, icon: '👤', color: 'blue',   titre: 'Nouveau professionnel inscrit', meta: 'Romain Bernard · il y a 30 min',          statut: 'En attente' },
-    { id: 2, icon: '🚩', color: 'purple', titre: 'Signalement utilisateur', meta: 'Profil #1042 · il y a 2h',                       statut: 'En cours' },
-    { id: 3, icon: '✅', color: 'teal',   titre: 'Vérification profil validée', meta: 'Nina Vallet · il y a 1 jour',                statut: 'Terminé' },
-  ],
+// ── Activité récente : les 3 dernières demandes ──
+function calculerActivites(role, demandes) {
+  return [...demandes]
+    .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+    .slice(0, 3)
+    .map(d => {
+      const u = d.professionnel?.user
+      const nomPro = `${u?.prenom || ''} ${u?.nom || ''}`.trim()
+      return {
+        id: d.id,
+        icon: '📋',
+        color: 'blue',
+        titre: role === 'professionnel'
+          ? `Demande : ${d.objet}`
+          : `Demande envoyée à ${nomPro}`,
+        meta: `${d.objet} · ${new Date(d.created_at).toLocaleDateString('fr-FR')}`,
+        statut: d.statut,
+      }
+    })
 }
 
 function getNavItems(role) {
@@ -86,6 +77,7 @@ function StatusBadge({ statut }) {
     'En attente': styles.statusEnAttente,
     'En cours':   styles.statusEnCours,
     'Terminé':    styles.statusTermine,
+    'Terminée':   styles.statusTermine,
   }
   return <span className={`${styles.activityStatus} ${map[statut] || ''}`}>{statut}</span>
 }
@@ -93,6 +85,7 @@ function StatusBadge({ statut }) {
 export default function Dashboard() {
   const [activeNav, setActiveNav] = useState('apercu')
   const [user, setUser]           = useState(null)
+  const [demandes, setDemandes]   = useState([])
   const [loading, setLoading]     = useState(true)
   const navigate = useNavigate()
 
@@ -108,6 +101,15 @@ export default function Dashboard() {
         const res = await api.get('/auth/me')
         setUser(res.data.user)
         localStorage.setItem('user', JSON.stringify(res.data.user))
+
+        // Les demandes sont chargées dans leur propre try/catch :
+        // une erreur ici ne doit pas déconnecter l'utilisateur.
+        try {
+          const resD = await api.get('/demandes')
+          setDemandes(resD.data.demandes || [])
+        } catch {
+          setDemandes([])
+        }
       } catch (err) {
         // Token invalide ou expiré → déconnexion et retour à la page de connexion
         localStorage.removeItem('token')
@@ -126,13 +128,15 @@ export default function Dashboard() {
   }
 
   if (!user) {
-    return null }
+    return null
+  }
 
-const role = user?.role || 'particulier'
+  const role = user?.role || 'particulier'
   const initiales = `${user?.prenom?.[0] || ''}${user?.nom?.[0] || ''}`
-  const stats = STATS_BY_ROLE[role] || STATS_BY_ROLE.particulier
-  const activites = ACTIVITY_BY_ROLE[role] || ACTIVITY_BY_ROLE.particulier
+  const stats = calculerStats(role, demandes)
+  const activites = calculerActivites(role, demandes)
   const navItems = getNavItems(role)
+  const demandesPath = role === 'professionnel' ? '/dashboard/demandes' : '/dashboard/mes-demandes'
 
   return (
     <div className={styles.page}>
@@ -204,11 +208,6 @@ const role = user?.role || 'particulier'
               <div key={i} className={styles.statCard}>
                 <span className={styles.statValue}>{s.value}</span>
                 <span className={styles.statLabel}>{s.label}</span>
-                {s.trend && (
-                  <span className={`${styles.statTrend} ${s.up ? styles.statTrendUp : styles.statTrendDown}`}>
-                    {s.trend}
-                  </span>
-                )}
               </div>
             ))}
           </div>
@@ -217,7 +216,7 @@ const role = user?.role || 'particulier'
           <section className={styles.card} aria-labelledby="activite-title">
             <div className={styles.cardHeader}>
               <h2 id="activite-title" className={styles.cardTitle}>Activité récente</h2>
-              <NavLink to="/dashboard/demandes" className={styles.cardLink}>Voir tout →</NavLink>
+              <NavLink to={demandesPath} className={styles.cardLink}>Voir tout →</NavLink>
             </div>
 
             {activites.length > 0 ? (
