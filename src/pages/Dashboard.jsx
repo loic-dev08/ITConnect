@@ -13,7 +13,16 @@ const ROLE_LABELS = {
 }
 
 // ── Statistiques calculées à partir des demandes réelles (API) ──
-function calculerStats(role, demandes) {
+function calculerStats(role, demandes, statsAdmin) {
+  if (role === 'admin') {
+    return [
+      { label: 'Utilisateurs',     value: statsAdmin?.utilisateurs ?? 0 },
+      { label: 'Professionnels',   value: statsAdmin?.professionnels ?? 0 },
+      { label: 'Demandes actives', value: statsAdmin?.demandesActives ?? 0 },
+      { label: 'Avis publiés',     value: statsAdmin?.avis ?? 0 },
+    ]
+  }
+
   const enAttente = demandes.filter(d => d.statut === 'En attente').length
   const enCours   = demandes.filter(d => d.statut === 'En cours').length
   const terminees = demandes.filter(d => d.statut === 'Terminée').length
@@ -86,6 +95,7 @@ export default function Dashboard() {
   const [activeNav, setActiveNav] = useState('apercu')
   const [user, setUser]           = useState(null)
   const [demandes, setDemandes]   = useState([])
+  const [statsAdmin, setStatsAdmin] = useState(null)
   const [loading, setLoading]     = useState(true)
   const navigate = useNavigate()
 
@@ -102,13 +112,19 @@ export default function Dashboard() {
         setUser(res.data.user)
         localStorage.setItem('user', JSON.stringify(res.data.user))
 
-        // Les demandes sont chargées dans leur propre try/catch :
+        // Les données du tableau de bord sont chargées dans leur propre try/catch :
         // une erreur ici ne doit pas déconnecter l'utilisateur.
         try {
-          const resD = await api.get('/demandes')
-          setDemandes(resD.data.demandes || [])
+          if (res.data.user.role === 'admin') {
+            const resA = await api.get('/admin/stats')
+            setStatsAdmin(resA.data.stats)
+          } else {
+            const resD = await api.get('/demandes')
+            setDemandes(resD.data.demandes || [])
+          }
         } catch {
           setDemandes([])
+          setStatsAdmin(null)
         }
       } catch (err) {
         // Token invalide ou expiré → déconnexion et retour à la page de connexion
@@ -133,7 +149,7 @@ export default function Dashboard() {
 
   const role = user?.role || 'particulier'
   const initiales = `${user?.prenom?.[0] || ''}${user?.nom?.[0] || ''}`
-  const stats = calculerStats(role, demandes)
+  const stats = calculerStats(role, demandes, statsAdmin)
   const activites = calculerActivites(role, demandes)
   const navItems = getNavItems(role)
   const demandesPath = role === 'professionnel' ? '/dashboard/demandes' : '/dashboard/mes-demandes'
