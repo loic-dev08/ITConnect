@@ -88,3 +88,5 @@ Les variables Vite ne sont lues qu'au démarrage : relancer `npm run dev` après
 ## Documentation
 
 [Livrable de projet (PDF)](docs/ITConnect_Livrable_Projet_DWWM.pdf)
+
+La version en ligne est une démonstration du front-end. L'inscription et la connexion nécessitent de lancer l'API en local.
