@@ -14,7 +14,8 @@ export default function MentionsLegales() {
         <p>
           ITConnect — projet pédagogique réalisé dans le cadre de la formation
           Développeur Web et Web Mobile au sein de Centre Européen de Formation,
-          19-21 Rue Nicolas Appert- 59650 Villeneuve D'Ascq.<br />
+          19-21 Rue Nicolas Appert, 59650 Villeneuve D'Ascq.<br />
+          Contact :contact@itconnect.example 
         </p>
 
         <h2>Directeur de la publication</h2>
@@ -22,8 +23,8 @@ export default function MentionsLegales() {
 
         <h2>Hébergeur</h2>
         <p>
-          Le front-end du site est hébergé par GitHub Pages : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820.
-          Site : https://pages.github.com
+          Le front-end du site est hébergé par GitHub Pages : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820.<br />
+          Site : https://pages.github.com <br />
           L'API et la base de données de ce projet pédagogique fonctionnent uniquement en local.<br />
         </p>
 
