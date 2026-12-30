@@ -12,8 +12,8 @@ export default function Confidentialite() {
 
         <h2>Responsable du traitement</h2>
         <p>
-          ITConnect, [NOM DU RESPONSABLE], [ADRESSE].<br />
-          Contact : [EMAIL DE CONTACT]
+          ITConnect, LEOTET Loïc, 15 Rue de l'Etoile - 89000 Auxerre.<br />
+          Contact : contact@itconnect.example
         </p>
 
         <h2>Données collectées</h2>
@@ -42,15 +42,13 @@ export default function Confidentialite() {
         <h2>Durée de conservation</h2>
         <p>
           Vos données sont conservées tant que votre compte est actif, puis
-          supprimées à la suppression du compte ou après [DURÉE, ex. 3 ans]
+          supprimées à la suppression du compte ou après une durée, ex. 3 ans
           d'inactivité.
         </p>
 
         <h2>Destinataires</h2>
         <p>
-          Vos données ne sont pas vendues. Elles sont accessibles à l'équipe
-          ITConnect et à notre hébergeur ([NOM DE L'HÉBERGEUR]). Les informations
-          de votre profil professionnel sont visibles des autres utilisateurs.
+         Vos données ne sont pas vendues. Elles sont accessibles uniquement à l'équipe ITConnect. L'application fonctionne en local et aucun hébergeur n'intervient. Les informations de votre profil professionnel sont visibles des autres utilisateurs de l'application.
         </p>
 
         <h2>Cookies et stockage local</h2>
@@ -66,7 +64,7 @@ export default function Confidentialite() {
           d'opposition, de limitation et de portabilité, ainsi que du droit de
           retirer votre consentement à tout moment. Vous pouvez modifier vos
           informations et supprimer votre compte depuis votre espace personnel,
-          ou nous écrire à [EMAIL DE CONTACT].
+          ou nous écrire à contact@itconnect.example.
         </p>
         <p>
           En cas de désaccord, vous pouvez introduire une réclamation auprès de

@@ -13,18 +13,16 @@ export default function MentionsLegales() {
         <h2>Éditeur du site</h2>
         <p>
           ITConnect — projet pédagogique réalisé dans le cadre de la formation
-          [NOM DE LA FORMATION] au sein de [NOM DU CENTRE DE FORMATION],
-          [ADRESSE].<br />
-          Contact : [EMAIL DE CONTACT]
+          Développeur Web et Web Mobile au sein de Centre Européen de Formation,
+          19-21 Rue Nicolas Appert- 59650 Villeneuve D'Ascq.<br />
         </p>
 
         <h2>Directeur de la publication</h2>
-        <p>[NOM ET PRÉNOM]</p>
+        <p>LEOTET Loïc</p>
 
         <h2>Hébergeur</h2>
         <p>
-          [NOM DE L'HÉBERGEUR], [ADRESSE], [TÉLÉPHONE]<br />
-          Site : [URL DE L'HÉBERGEUR]
+          Ce projet pédagogique est exécuté en local. Il n'est pas hébergé ni accessible publiquement.<br />
         </p>
 
         <h2>Propriété intellectuelle</h2>

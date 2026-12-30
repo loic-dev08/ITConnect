@@ -14,7 +14,7 @@ export default function Footer() {
         <Link to="/politique-de-confidentialite">Politique de confidentialité</Link>
       </nav>
       <p className={styles.tagline}>
-        Mise en relation de professionnels IT · Melun · Sens · Auxerre - Montereau - Montpellier - Bordeaux
+        Mise en relation de professionnels IT · Melun · Sens · Auxerre . Montereau . Montpellier . Bordeaux
       </p>
     </footer>
   )
