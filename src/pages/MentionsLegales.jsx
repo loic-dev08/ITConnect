@@ -8,7 +8,7 @@ export default function MentionsLegales() {
       <Navbar />
       <main className={styles.main}>
         <h1>Mentions légales</h1>
-        <p className={styles.update}>Dernière mise à jour : 7 décembre 2026</p>
+        <p className={styles.update}>Dernière mise à jour : 30 décembre 2026</p>
 
         <h2>Éditeur du site</h2>
         <p>
