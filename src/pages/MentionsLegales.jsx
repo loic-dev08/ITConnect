@@ -22,7 +22,9 @@ export default function MentionsLegales() {
 
         <h2>Hébergeur</h2>
         <p>
-          Ce projet pédagogique est exécuté en local. Il n'est pas hébergé ni accessible publiquement.<br />
+          Le front-end du site est hébergé par GitHub Pages : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820.
+          Site : https://pages.github.com
+          L'API et la base de données de ce projet pédagogique fonctionnent uniquement en local.<br />
         </p>
 
         <h2>Propriété intellectuelle</h2>

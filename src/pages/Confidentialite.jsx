@@ -48,8 +48,7 @@ export default function Confidentialite() {
 
         <h2>Destinataires</h2>
         <p>
-         Vos données ne sont pas vendues. Elles sont accessibles uniquement à l'équipe ITConnect. L'application fonctionne en local et aucun hébergeur n'intervient. Les informations de votre profil professionnel sont visibles des autres utilisateurs de l'application.
-        </p>
+         Vos données ne sont pas vendues. Les données de votre compte sont accessibles à l'équipe ITConnect. Le site est hébergé par GitHub Pages (GitHub, Inc., États-Unis), qui peut enregistrer des données techniques de connexion, comme votre adresse IP. Les informations de votre profil professionnel sont visibles des autres utilisateurs.</p>
 
         <h2>Cookies et stockage local</h2>
         <p>
